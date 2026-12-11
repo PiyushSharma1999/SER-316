@@ -11,16 +11,19 @@ Code for the Behavior-Preserving Refactoring slides. Each step is its own packag
 | `step3` | Step 3, Extract method | Cap logic moved into `cappedFee` |
 | `step4` | Step 4, Replace the type switch | `ItemType` enum with rate and cap |
 | `step5` | Step 5, Simplify the flow | Early return for the grace period |
-| `unsafe` | Is this step safe? and the AI activity | Grace check moved above the type check |
+| `unsafe` | Is this step safe? (Video 4) | Grace check moved above the type check |
+| `ai` | Activity: review an AI refactoring (Video 5) | Step 5 plus `toUpperCase()`, so lowercase types are now accepted |
 
 There is one test file, `src/test/java/edu/asu/ser316/refactoring/FeeCalculatorTest.java`.
 Its 12 characterization tests run against every package, so the report shows each test once
 per version. The same file, unchanged, passing on step0 to step5 is the proof that behavior
-was preserved. It also passes on `unsafe`, which is the point of the trap.
+was preserved. It also passes on `unsafe` and `ai`, which is the point of both activities.
 
-The last test, `unknownTypeIsRejectedEvenWithinGracePeriod`, closes the gap. It is marked
-`@Disabled` so the build stays green and the 12 tests can be shown passing first. Remove
-`@Disabled` live and it passes on step0 to step5 and fails only on `unsafe`.
+Two extra tests are marked `@Disabled`, so the build stays green and the 12 tests can be
+shown passing first. Remove `@Disabled` live to show each one.
+
+- `unknownTypeIsRejectedEvenWithinGracePeriod` fails only on `unsafe` (Video 4).
+- `lowercaseTypeIsRejected` fails only on `ai` (Video 5).
 
 The tests use `@ParameterizedTest`, which needs `junit-jupiter-params`. The usual
 `org.junit.jupiter:junit-jupiter` dependency already includes it.

@@ -28,7 +28,8 @@ class FeeCalculatorTest {
                 Named.of("step3", new edu.asu.ser316.refactoring.step3.FeeCalculator()::lateFee),
                 Named.of("step4", new edu.asu.ser316.refactoring.step4.FeeCalculator()::lateFee),
                 Named.of("step5", new edu.asu.ser316.refactoring.step5.FeeCalculator()::lateFee),
-                Named.of("unsafe", new edu.asu.ser316.refactoring.unsafe.FeeCalculator()::lateFee));
+                Named.of("unsafe", new edu.asu.ser316.refactoring.unsafe.FeeCalculator()::lateFee),
+                Named.of("ai", new edu.asu.ser316.refactoring.step5.ai.FeeCalculator()::lateFee));
     }
 
     @ParameterizedTest(name = "{0}")
@@ -111,5 +112,12 @@ class FeeCalculatorTest {
     @MethodSource("versions")
     void unknownTypeIsRejectedEvenWithinGracePeriod(LateFee calc) {
         assertThrows(IllegalArgumentException.class, () -> calc.lateFee("MAGAZINE", 1, false));
+    }
+
+    @Disabled("Remove to show the AI change")
+    @ParameterizedTest(name = "{0}")
+    @MethodSource("versions")
+    void lowercaseTypeIsRejected(LateFee calc) {
+        assertThrows(IllegalArgumentException.class, () -> calc.lateFee("book", 10, false));
     }
 }
